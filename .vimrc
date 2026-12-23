@@ -1,4 +1,5 @@
 syntax on
+filetype plugin indent on
 set noswapfile
 
 set number
@@ -21,6 +22,8 @@ set softtabstop=2 " 連続した空白に対してタブキーやバックスペ
 set autoindent " 改行時に前の行のインデントを継続する
 set expandtab " タブ入力を複数の空白入力に置き換える
 set smartindent " 改行時に前の行の構文をチェックし次の行のインデントを増減する
+
+autocmd FileType typescript setlocal syntax=off
 
 augroup fileTypeIndent
     autocmd!
@@ -108,21 +111,8 @@ inoremap < <><Left>
 " color scheme settings
 set t_Co=256
 
-" NERDTree remap
-nnoremap <silent><C-e> :NERDTreeToggle<CR>
-
-" gtags
 " 検索結果Windowを閉じる
 nnoremap <C-t> <C-w><C-w><C-w>q
-" Grep 準備
-"nnoremap <C-g> :Gtags -s
-" このファイルの関数一覧
-nnoremap <C-l> :Gtags -f %<CR><CR>
-" カーソル以下の定義元を探す
-"nnoremap <C-j> :Gtags <C-r><C-w><CR><CR>
-map <C-j> :GtagsCursor<CR><CR>
-" カーソル以下の使用箇所を探す
-nnoremap <C-m> :Gtags -r <C-r><C-w><CR><CR>
 " 次の検索結果
 nnoremap <C-n> :cn<CR>
 " 前の検索結果
@@ -154,66 +144,3 @@ let g:quickrun_config = {
 ""let g:syntastic_ruby_checkers = ['rubocop']
 let g:syntastic_quiet_messages = {'level': 'warnings'}
 
-"-----------------------------------------
-"dein Scripts-----------------------------
-if &compatible
-  set nocompatible               " Be iMproved
-endif
-
-" Required:
-set runtimepath+=$HOME/.cache/dein/repos/github.com/Shougo/dein.vim
-
-" Required:
-call dein#begin('$HOME/.cache/dein')
-
-" Let dein manage dein
-" Required:
-call dein#add('Shougo/dein.vim')
-call dein#add('Shougo/unite.vim')
-call dein#add('tomasr/molokai')
-call dein#add('bronson/vim-trailing-whitespace')
-call dein#add('Yggdroot/indentLine')
-call dein#add('scrooloose/nerdtree')
-call dein#add('tpope/vim-endwise')
-call dein#add('kurocode25/mdforvim')
-call dein#add('vim-scripts/gtags.vim')
-call dein#add('kana/vim-fakeclip')
-
-" syntax highlights
-call dein#add('slim-template/vim-slim')
-call dein#add('isRuslan/vim-es6')
-call dein#add('posva/vim-vue')
-call dein#add('kchmck/vim-coffee-script')
-call dein#add('zerowidth/vim-copy-as-rtf')
-call dein#add('hashivim/vim-hashicorp-tools')
-call dein#add('leafgarland/typescript-vim')
-
-" lint
-call dein#add('scrooloose/syntastic')
-
-" code snipet
-call dein#add('Shougo/neosnippet.vim')
-call dein#add('Shougo/neosnippet-snippets')
-call dein#add('Shougo/neocomplete')
-
-" quickrun
-""call dein#add('Shougo/vimproc')
-""call dein#add('thinca/vim-quickrun')
-
-" You can specify revision/branch/tag.
-call dein#add('Shougo/vimshell', { 'rev': '3787e5' })
-
-" Required:
-call dein#end()
-
-" Required:
-filetype plugin indent on
-syntax enable
-
-" If you want to install not installed plugins on startup.
-"
-if dein#check_install()
-  call dein#install()
-endif
-
-"End dein Scripts-------------------------

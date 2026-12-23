@@ -1,16 +1,18 @@
 [user]
-	email = ncl0709@gmail.com
+	email = 17349045+litencatt@users.noreply.github.com
 	name = litencatt
 	id = litencatt
 [ghq]
-	root = ~/.ghq
+	root = ~/ghq
 [merge]
 	tool = vimdiff
 [core]
-	excludesfile = /Users/nakamura.k/.gitignore_global
+	excludesFile = ~/.gitignore_global
 	editor = vim -c \"set fenc=utf-8\"
 	pager = less
 [color]
   ui = true
 [push]
 	default = current
+[init]
+	defaultBranch = main

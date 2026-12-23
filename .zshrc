@@ -17,8 +17,8 @@ export PATH=$(brew --prefix coreutils)/libexec/gnubin:$PATH
 export PATH="/usr/local/opt/curl/bin:$PATH"
 
 # rbenv
-export PATH="$HOME/.rbenv/bin:$PATH"
-eval "$(rbenv init -)"
+#export PATH="$HOME/.rbenv/bin:$PATH"
+#eval "$(rbenv init -)"
 
 # pyenv
 #export PATH="${HOME}/.pyenv/bin:$PATH"
@@ -88,10 +88,13 @@ ZSH_THEME="robbyrussell"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 #plugins=(git)
-plugins=(git ruby osx bundler brew rails emoji-clock)
+plugins=(git ruby bundler brew rails emoji-clock)
+
+# Docker CLI completions (oh-my-zsh runs compinit, so set fpath before it)
+fpath=($HOME/.docker/completions $fpath)
 
 source $ZSH/oh-my-zsh.sh
-source $HOME/.phpbrew/bashrc
+#source $HOME/.phpbrew/bashrc
 
 # User configuration
 
@@ -135,7 +138,8 @@ alias zr="source ~/.zshrc"
 
 # git associations
 alias gco="git checkout"
-alias gcom="git checkout master"
+alias gcom="git checkout main"
+alias gps="git push"
 alias gdbranch="git branch --merged | grep -v '*' | xargs -n 1 git branch -d"
 alias dif="git diff"
 alias t="tig"
@@ -146,6 +150,7 @@ alias gh-show="git browse"
 # infra
 alias be="bundle exec"
 alias dk="docker"
+alias dc="docker compose"
 alias dki="docker images"
 alias vs="vagrant ssh"
 alias tf="terraform"
@@ -193,4 +198,14 @@ bindkey "^]" peco-git-recent-branches
 # hub settings
 function git(){hub "$@"}
 
+# yazi
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+	rm -f -- "$tmp"
+}
+
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
+export PATH="$HOME/.local/bin:$PATH"

@@ -26,3 +26,7 @@ tags
 /node_modules
 
 .pryrc
+
+# oh-my-claudecode runtime state
+.omc/*
+!.omc/skills/
